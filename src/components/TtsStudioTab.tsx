@@ -37,6 +37,8 @@ interface TtsStudioTabProps {
   error: string | null;
   onDismissError: () => void;
   autoPlaySignal: number;
+  incomingText?: string | null;
+  incomingTextSignal?: number;
 }
 
 const SPEED_OPTIONS = [0.75, 1.0, 1.25, 1.5] as const;
@@ -56,6 +58,8 @@ export function TtsStudioTab({
   error,
   onDismissError,
   autoPlaySignal,
+  incomingText,
+  incomingTextSignal = 0,
 }: TtsStudioTabProps) {
   const t = TRANSLATIONS[lang];
 
@@ -64,6 +68,12 @@ export function TtsStudioTab({
   const [style, setStyle] = useState<string>(STYLE_PRESETS[0].style);
   const [pacing, setPacing] = useState<number>(1.0);
   const [showPayload, setShowPayload] = useState(false);
+
+  useEffect(() => {
+    if (incomingTextSignal > 0 && typeof incomingText === 'string' && incomingText.trim()) {
+      setText(incomingText.trim().slice(0, 2000));
+    }
+  }, [incomingText, incomingTextSignal]);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);

@@ -198,6 +198,62 @@ export const TRANSLATIONS: Record<
     enterTextWarning: string;
     enterNameWarning: string;
     bothClipsWarning: string;
+    tabStt: string;
+    tabProofread: string;
+    sttTitle: string;
+    sttSubtitle: string;
+    sttLangLabel: string;
+    sttLangKhmerEn: string;
+    sttLangKhmer: string;
+    sttLangAuto: string;
+    sttUploadLabel: string;
+    sttUploadHint: string;
+    sttTranscribeBtn: string;
+    sttTranscribingBtn: string;
+    sttSegmentsTitle: string;
+    sttEmpty: string;
+    sttSpeakerHint: string;
+    sttExportSrt: string;
+    sttExportVtt: string;
+    sttExportTxt: string;
+    sttCopyAll: string;
+    sttSendToTts: string;
+    sttSendToProofread: string;
+    sttIncludeSpeakers: string;
+    sttFileTooLarge: string;
+    sttUnsupportedFile: string;
+    sttDoneToast: string;
+    sttSentToTtsToast: string;
+    sttSentToProofreadToast: string;
+    sttClearMedia: string;
+    sttSeekHint: string;
+    proofreadTitle: string;
+    proofreadSubtitle: string;
+    proofreadSourceLabel: string;
+    proofreadOutputLabel: string;
+    proofreadPlaceholder: string;
+    proofreadWords: string;
+    proofreadChars: string;
+    proofreadActionFix: string;
+    proofreadActionTone: string;
+    proofreadActionSummarize: string;
+    proofreadActionTranslate: string;
+    toneFormal: string;
+    toneCasual: string;
+    toneNews: string;
+    toneSocial: string;
+    translateKmToEn: string;
+    translateEnToKm: string;
+    proofreadRunBtn: string;
+    proofreadRunningBtn: string;
+    proofreadSummaryLabel: string;
+    proofreadCorrectionsLabel: string;
+    proofreadNoCorrections: string;
+    proofreadCopyOutput: string;
+    proofreadSendToTts: string;
+    proofreadUseAsSource: string;
+    proofreadEmptyOutput: string;
+    proofreadDoneToast: string;
   }
 > = {
   en: {
@@ -300,6 +356,64 @@ export const TRANSLATIONS: Record<
     enterTextWarning: 'Please enter Khmer text to synthesize.',
     enterNameWarning: 'Please enter a name for your cloned voice.',
     bothClipsWarning: 'Both the reference sample and the spoken consent recording are required.',
+    tabStt: 'Speech-to-Text',
+    tabProofread: 'Khmer Proofread',
+    sttTitle: 'Khmer Speech-to-Text',
+    sttSubtitle:
+      'Record from your microphone or upload Khmer and mixed Khmer/English audio or video to generate timestamped speaker transcripts and export subtitles.',
+    sttLangLabel: 'Audio Language',
+    sttLangKhmerEn: 'Khmer + English',
+    sttLangKhmer: 'Khmer only',
+    sttLangAuto: 'Auto-detect',
+    sttUploadLabel: 'Upload Audio / Video',
+    sttUploadHint: 'MP3, WAV, M4A, WEBM, MP4 · Max 18 MB',
+    sttTranscribeBtn: 'Transcribe Audio',
+    sttTranscribingBtn: 'Transcribing...',
+    sttSegmentsTitle: 'Transcript Segments',
+    sttEmpty: 'Record or upload a clip, then click Transcribe Audio to see timestamped segments here.',
+    sttSpeakerHint: 'Click any timestamp to jump playback, rename speakers, or edit text inline.',
+    sttExportSrt: 'Export .SRT',
+    sttExportVtt: 'Export .VTT',
+    sttExportTxt: 'Export .TXT',
+    sttCopyAll: 'Copy Transcript',
+    sttSendToTts: 'Send to TTS Studio',
+    sttSendToProofread: 'Send to Proofread',
+    sttIncludeSpeakers: 'Include speaker names',
+    sttFileTooLarge: 'File is too large. Maximum supported size is 18 MB.',
+    sttUnsupportedFile: 'Unsupported file type. Please choose MP3, WAV, M4A, WEBM, or MP4.',
+    sttDoneToast: 'Transcription complete.',
+    sttSentToTtsToast: 'Transcript loaded into TTS Studio.',
+    sttSentToProofreadToast: 'Transcript loaded into Khmer Proofread.',
+    sttClearMedia: 'Remove',
+    sttSeekHint: 'Click to seek',
+    proofreadTitle: 'Khmer Proofread & Translate',
+    proofreadSubtitle:
+      'Fix Khmer spelling and grammar, rewrite tone, summarize key points, or translate between Khmer and English side-by-side.',
+    proofreadSourceLabel: 'Source Text',
+    proofreadOutputLabel: 'Result',
+    proofreadPlaceholder: 'Paste or type Khmer (or English) text here...',
+    proofreadWords: 'words',
+    proofreadChars: 'chars',
+    proofreadActionFix: 'Fix Spelling & Grammar',
+    proofreadActionTone: 'Rewrite Tone',
+    proofreadActionSummarize: 'Summarize',
+    proofreadActionTranslate: 'Translate',
+    toneFormal: 'Formal',
+    toneCasual: 'Casual',
+    toneNews: 'News Broadcast',
+    toneSocial: 'Social Media',
+    translateKmToEn: 'Khmer → English',
+    translateEnToKm: 'English → Khmer',
+    proofreadRunBtn: 'Run',
+    proofreadRunningBtn: 'Processing...',
+    proofreadSummaryLabel: 'Summary of changes',
+    proofreadCorrectionsLabel: 'Corrections',
+    proofreadNoCorrections: 'No spelling or grammar issues found.',
+    proofreadCopyOutput: 'Copy Output',
+    proofreadSendToTts: 'Send to TTS Studio',
+    proofreadUseAsSource: 'Replace Source',
+    proofreadEmptyOutput: 'Choose an action above and click Run to view the edited or translated output side-by-side.',
+    proofreadDoneToast: 'Result ready.',
   },
   km: {
     tabStudio: 'បង្កើតសំឡេង',
@@ -401,5 +515,63 @@ export const TRANSLATIONS: Record<
     enterTextWarning: 'សូមបញ្ចូលអត្ថបទភាសាខ្មែរ។',
     enterNameWarning: 'សូមបញ្ចូលឈ្មោះសម្រាប់សំឡេងចម្លងរបស់អ្នក។',
     bothClipsWarning: 'ត្រូវការទាំងសំឡេងគំរូ និងសំឡេងយល់ព្រម។',
+    tabStt: 'សំឡេងទៅអត្ថបទ',
+    tabProofread: 'កែអត្ថបទខ្មែរ',
+    sttTitle: 'បម្លែងសំឡេងទៅជាអត្ថបទ (Speech-to-Text)',
+    sttSubtitle:
+      'ថតពីមីក្រូហ្វូន ឬបង្ហោះឯកសារសំឡេង/វីដេអូភាសាខ្មែរ និងខ្មែរ-អង់គ្លេស ដើម្បីបង្កើតអត្ថបទមានពេលវេលា និងអ្នកនិយាយ ព្រមទាំងទាញយកអក្សររត់។',
+    sttLangLabel: 'ភាសាសំឡេង',
+    sttLangKhmerEn: 'ខ្មែរ + អង់គ្លេស',
+    sttLangKhmer: 'ខ្មែរសុទ្ធ',
+    sttLangAuto: 'រកដោយស្វ័យប្រវត្តិ',
+    sttUploadLabel: 'បង្ហោះសំឡេង / វីដេអូ',
+    sttUploadHint: 'MP3, WAV, M4A, WEBM, MP4 · អតិបរមា 18 MB',
+    sttTranscribeBtn: 'បម្លែងជាអត្ថបទ',
+    sttTranscribingBtn: 'កំពុងបម្លែង...',
+    sttSegmentsTitle: 'ផ្នែកអត្ថបទ',
+    sttEmpty: 'ថត ឬបង្ហោះឯកសារ រួចចុច «បម្លែងជាអត្ថបទ» ដើម្បីមើលអត្ថបទមានពេលវេលានៅទីនេះ។',
+    sttSpeakerHint: 'ចុចលើពេលវេលាណាមួយដើម្បីលោតទៅកន្លែងនោះ ប្ដូរឈ្មោះអ្នកនិយាយ ឬកែអត្ថបទផ្ទាល់។',
+    sttExportSrt: 'ទាញយក .SRT',
+    sttExportVtt: 'ទាញយក .VTT',
+    sttExportTxt: 'ទាញយក .TXT',
+    sttCopyAll: 'ចម្លងអត្ថបទទាំងអស់',
+    sttSendToTts: 'ផ្ញើទៅ TTS Studio',
+    sttSendToProofread: 'ផ្ញើទៅកែអត្ថបទ',
+    sttIncludeSpeakers: 'រួមបញ្ចូលឈ្មោះអ្នកនិយាយ',
+    sttFileTooLarge: 'ឯកសារធំពេក។ ទំហំអតិបរមាគឺ 18 MB។',
+    sttUnsupportedFile: 'ប្រភេទឯកសារមិនគាំទ្រ។ សូមជ្រើស MP3, WAV, M4A, WEBM ឬ MP4។',
+    sttDoneToast: 'បានបម្លែងសំឡេងទៅជាអត្ថបទរួចរាល់។',
+    sttSentToTtsToast: 'បានផ្ញើអត្ថបទទៅ TTS Studio។',
+    sttSentToProofreadToast: 'បានផ្ញើអត្ថបទទៅកែអត្ថបទខ្មែរ។',
+    sttClearMedia: 'លុប',
+    sttSeekHint: 'ចុចដើម្បីលោត',
+    proofreadTitle: 'កែអត្ថបទ និងបកប្រែភាសាខ្មែរ',
+    proofreadSubtitle:
+      'កែអក្ខរាវិរុទ្ធ និងវេយ្យាករណ៍ខ្មែរ ប្ដូរទម្រង់សំណេរ សង្ខេបចំណុចសំខាន់ៗ ឬបកប្រែខ្មែរ ↔ អង់គ្លេសទន្ទឹមគ្នា។',
+    proofreadSourceLabel: 'អត្ថបទដើម',
+    proofreadOutputLabel: 'លទ្ធផល',
+    proofreadPlaceholder: 'បិទភ្ជាប់ ឬវាយអត្ថបទភាសាខ្មែរ (ឬអង់គ្លេស) នៅទីនេះ...',
+    proofreadWords: 'ពាក្យ',
+    proofreadChars: 'តួអក្សរ',
+    proofreadActionFix: 'កែអក្ខរាវិរុទ្ធ និងវេយ្យាករណ៍',
+    proofreadActionTone: 'ប្ដូរទម្រង់សំណេរ',
+    proofreadActionSummarize: 'សង្ខេប',
+    proofreadActionTranslate: 'បកប្រែ',
+    toneFormal: 'ផ្លូវការ',
+    toneCasual: 'សាមញ្ញ',
+    toneNews: 'ព័ត៌មាន',
+    toneSocial: 'បណ្ដាញសង្គម',
+    translateKmToEn: 'ខ្មែរ → អង់គ្លេស',
+    translateEnToKm: 'អង់គ្លេស → ខ្មែរ',
+    proofreadRunBtn: 'ដំណើរការ',
+    proofreadRunningBtn: 'កំពុងដំណើរការ...',
+    proofreadSummaryLabel: 'សេចក្ដីសង្ខេបការកែប្រែ',
+    proofreadCorrectionsLabel: 'ចំណុចដែលបានកែ',
+    proofreadNoCorrections: 'រកមិនឃើញកំហុសអក្ខរាវិរុទ្ធ ឬវេយ្យាករណ៍ទេ។',
+    proofreadCopyOutput: 'ចម្លងលទ្ធផល',
+    proofreadSendToTts: 'ផ្ញើទៅ TTS Studio',
+    proofreadUseAsSource: 'ប្រើជាអត្ថបទដើម',
+    proofreadEmptyOutput: 'ជ្រើសមុខងារខាងលើ ហើយចុច «ដំណើរការ» ដើម្បីមើលលទ្ធផលទន្ទឹមគ្នា។',
+    proofreadDoneToast: 'លទ្ធផលរួចរាល់។',
   },
 };

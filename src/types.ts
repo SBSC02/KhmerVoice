@@ -1,6 +1,34 @@
 export type Language = 'en' | 'km';
 
-export type TabId = 'studio' | 'clone' | 'library';
+export type TabId = 'studio' | 'clone' | 'library' | 'stt' | 'proofread';
+
+export type ProofreadAction = 'fix' | 'tone' | 'summarize' | 'translate';
+
+export type ProofreadTone = 'formal' | 'casual' | 'news' | 'social';
+
+export interface TranscriptSegment {
+  id: string;
+  start: number;
+  end: number;
+  speaker: string;
+  text: string;
+}
+
+export interface ProofreadCorrection {
+  original: string;
+  corrected: string;
+  reason: string;
+}
+
+export interface ProofreadResult {
+  action: ProofreadAction;
+  outputText: string;
+  summary?: string;
+  corrections?: ProofreadCorrection[];
+  bullets?: string[];
+  sourceLanguage?: string;
+  targetLanguage?: string;
+}
 
 export type VoiceType = 'replicated' | 'prompted' | 'prebuilt';
 

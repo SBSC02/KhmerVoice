@@ -3,6 +3,8 @@ import { AudioLines, Languages } from 'lucide-react';
 import { TtsStudioTab } from './components/TtsStudioTab';
 import { CloneVoiceTab } from './components/CloneVoiceTab';
 import { VoicesLibraryTab } from './components/VoicesLibraryTab';
+import { SpeechToTextTab } from './components/SpeechToTextTab';
+import { ProofreadTab } from './components/ProofreadTab';
 import { base64ToBlob, buildEffectiveStyle, inspectWavBlob } from './lib/audio';
 import { FALLBACK_PREBUILT_VOICES, TRANSLATIONS } from './lib/i18n';
 import type {
@@ -54,6 +56,11 @@ export default function App() {
   const [autoPlaySignal, setAutoPlaySignal] = useState(0);
   const [isGenerating, setIsGenerating] = useState(false);
   const [ttsError, setTtsError] = useState<string | null>(null);
+
+  const [ttsIncomingText, setTtsIncomingText] = useState<string | null>(null);
+  const [ttsIncomingSignal, setTtsIncomingSignal] = useState(0);
+  const [proofreadIncomingText, setProofreadIncomingText] = useState<string | null>(null);
+  const [proofreadIncomingSignal, setProofreadIncomingSignal] = useState(0);
 
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const historyUrlsRef = useRef<string[]>([]);
@@ -265,6 +272,32 @@ export default function App() {
     setActiveClip(null);
   };
 
+  const handleSendToTts = (text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    setTtsIncomingText(trimmed.slice(0, 2000));
+    setTtsIncomingSignal((n) => n + 1);
+    setActiveTab('studio');
+    notify(t.sttSentToTtsToast, 'success');
+  };
+
+  const handleSendToProofread = (text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    setProofreadIncomingText(trimmed.slice(0, 10000));
+    setProofreadIncomingSignal((n) => n + 1);
+    setActiveTab('proofread');
+    notify(t.sttSentToProofreadToast, 'success');
+  };
+
+  const navItems: Array<{ id: TabId; label: string }> = [
+    { id: 'studio', label: t.tabStudio },
+    { id: 'clone', label: t.tabClone },
+    { id: 'library', label: t.tabLibrary },
+    { id: 'stt', label: t.tabStt },
+    { id: 'proofread', label: t.tabProofread },
+  ];
+
   const toastStyles: Record<ToastItem['type'], string> = {
     info: 'bg-slate-900 text-white border-slate-800',
     success: 'bg-emerald-700 text-white border-emerald-600',
@@ -292,15 +325,9 @@ export default function App() {
           {/* Zone 2: Clean Typography Navigation Links */}
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-7 text-sm font-medium"
+            className="hidden lg:flex items-center gap-6 text-sm font-medium"
           >
-            {(
-              [
-                { id: 'studio', label: t.tabStudio },
-                { id: 'clone', label: t.tabClone },
-                { id: 'library', label: t.tabLibrary },
-              ] as const
-            ).map((item) => {
+            {navItems.map((item) => {
               const isActive = activeTab === item.id;
               return (
                 <button
@@ -334,22 +361,16 @@ export default function App() {
           </button>
         </div>
 
-        {/* Compact Mobile Navigation Row */}
-        <div className="md:hidden border-t border-slate-100 px-3 py-1.5 flex items-center gap-1 bg-slate-50/90">
-          {(
-            [
-              { id: 'studio', label: t.tabStudio },
-              { id: 'clone', label: t.tabClone },
-              { id: 'library', label: t.tabLibrary },
-            ] as const
-          ).map((item) => {
+        {/* Compact Mobile / Tablet Navigation Row */}
+        <div className="lg:hidden border-t border-slate-100 px-3 py-1.5 flex items-center gap-1 bg-slate-50/90 overflow-x-auto">
+          {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap truncate ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'bg-white text-indigo-700 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -380,6 +401,8 @@ export default function App() {
             error={ttsError}
             onDismissError={() => setTtsError(null)}
             autoPlaySignal={autoPlaySignal}
+            incomingText={ttsIncomingText}
+            incomingTextSignal={ttsIncomingSignal}
           />
         )}
 
@@ -405,6 +428,25 @@ export default function App() {
             onGoToClone={() => setActiveTab('clone')}
             isLoading={isLoadingVoices}
             loadError={voicesError}
+            onNotify={notify}
+          />
+        )}
+
+        {activeTab === 'stt' && (
+          <SpeechToTextTab
+            lang={lang}
+            onSendToTts={handleSendToTts}
+            onSendToProofread={handleSendToProofread}
+            onNotify={notify}
+          />
+        )}
+
+        {activeTab === 'proofread' && (
+          <ProofreadTab
+            lang={lang}
+            incomingText={proofreadIncomingText}
+            incomingTextSignal={proofreadIncomingSignal}
+            onSendToTts={handleSendToTts}
             onNotify={notify}
           />
         )}
