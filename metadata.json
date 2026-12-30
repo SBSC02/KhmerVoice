@@ -1,0 +1,6 @@
+{
+  "name": "KhmerVoice Studio",
+  "description": "Bilingual Khmer and English voice cloning and text-to-speech studio powered by Gemini 3.8 TTS and the Voices API.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
